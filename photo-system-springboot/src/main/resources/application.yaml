@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+ip: localhost
+
+spring:
+  application:
+    name: photo_system
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${ip}:3306/photo_system?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: Aa123456@
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+  jackson:
+    mapper:
+      # 让前端传来的 username/confirmPassword 等大小写不同字段能正确绑定到 userName 等属性
+      accept-case-insensitive-properties: true
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com.zaxxer.hikari: WARN
+    com.example.photo_system: INFO
+
+file:
+  upload-root: ${user.dir}/src/main/file/

@@ -1,0 +1,13 @@
+
+* {
+    margin: 0;/* 将所有元素的外边距设置为0。 */
+    padding: 0;  /* 将所有元素的内边距设置为0。 */
+    box-sizing: border-box;
+    /* 设置多宽就是多宽，不用担心内边距和边框把盒子撑大 */
+  }
+  .card{
+    background-color: white;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.12);
+  }
